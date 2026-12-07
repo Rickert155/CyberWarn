@@ -115,6 +115,7 @@ def get_sitemap(url:str) -> list[str]:
         """Если не нашли sitemap"""
         if len(SITEMAP_URLS) == 0:
             SITEMAP_URLS.append(f"{url}/sitemap.xml")
+            URLS.append(BASE_URL)
 
         print(f"|{divide_line()[:-1]}")
 
