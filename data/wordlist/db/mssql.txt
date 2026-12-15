@@ -1,5 +1,0 @@
-sa
-admin
-administration
-root
-

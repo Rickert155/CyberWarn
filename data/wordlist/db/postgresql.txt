@@ -1,4 +1,0 @@
-postgresql
-admin
-root
-administration
