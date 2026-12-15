@@ -116,8 +116,8 @@ COMMANDS = {
                 "module":bad_headers,
                 "args":["--url=", "--headers=", "--payloads="], 
                 "example_url":"https://example.com",
-                "example_source_headers":"data/bad_headers_temapltes/source-headers.txt",
-                "example_user_payloads":"data/bad_headers_temapltes/user-payloads.txt",
+                "example_source_headers":"data/bad_headers_temapltes/headers.txt",
+                "example_user_payloads":"data/bad_headers_temapltes/payloads-1.txt",
                 "mode_test":True,
                 "template":"python3 -m cyberwarn bad-headers --url=https://example.com --headers=headers.txt --payloads=new-headers.txt"
                 },
