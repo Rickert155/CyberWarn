@@ -35,6 +35,7 @@ python3 -m cyberwarn
 - Клонирование страницы по URL
 - Crawler - создание карты сайта
 - Params Finder - поиск параметров URL
+- Комплексный анализ веб-приложения
 
 > Есть возможность добавить прокси в *data/settings.json*
 
@@ -76,12 +77,12 @@ python3 -m cyberwarn
 | [11] Фаззинг заголовков: bad-headers
 | [12] Поиск по никнейму: search-user
 | [13] Клонирование страницы: clone-page
+| [14] Комплексный аудит веб-приложения: web-audit
 ```
 Для просмотри с примерами команд:
 ```sh
 python3 -m cyberwarn --help
 ```
-
 
 ### Анализ CMS
 **Сканер плагинов WordPress**  
@@ -192,6 +193,30 @@ python3 -m cyberwarn clone-page --url=https://example.com --page-name=index.html
 Результат: sites/example.com/example.html
 ```
 
+### Web-Audit
+**Комплексный запуск модулей**.  
+```sh
+python3 -m cyberwarn web-audit --url=https://example.com --workers=50
+```
+При использовании **web-audit** запускаются следующие модули:
+- fuzz-dirs (проверка директорий)
+- fuzz-dirs (проверка файлов)
+- get-links
+- get-comments
+- bad-headers
+- params-finder  
+
+Пути к словарям для модулей описываются в **data/web-audit.json**
+```json
+{
+    "wordlist-dirs": "data/wordlist/web/dir.txt",
+    "wordlist-files": "data/wordlist/web/file.txt",
+    "wordlist-url-params": "data/wordlist/web/params.txt",
+    "bad-headers-default": "data/bad_headers_temapltes/headers.txt",
+    "bad-headers-payloads": "data/bad_headers_temapltes/payloads-2.txt"
+}
+```
+
 ## Запуск в контейнере
 Для запуска в контенере подготовлен Containerfile.  
 Собираем образ:
@@ -207,9 +232,9 @@ podman run --rm -it -v $PWD/data:/root/cyberwarn/data cyberwarn
 ## Готовый образ Podman/Docker
 Наиболее протестированные версии доступны в формате образов. Доступны на github и docker.io
 ```sh
-podman pull ghcr.io/rickert155/cyberwarn:0.3.59
+podman pull ghcr.io/rickert155/cyberwarn:0.3.61
 ```
 Так же вы можете брать образ из Docker Hub
 ```sh
-podman pull docker.io/cyberwarn/cyberwarn:0.3.59
+podman pull docker.io/cyberwarn/cyberwarn:0.3.61
 ```
