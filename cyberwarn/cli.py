@@ -5,6 +5,7 @@ import textwrap
 import sys
 from cyberwarn.core.core import init, divide_line, greeting
 from __init__ import __project__
+from cyberwarn.audit.audit import web_audit
 from cyberwarn.core.colors import RED, RESET, BLUE, GREEN, BOLD, YELLOW
 from cyberwarn.cms.vuln_checker import vuln_check 
 from cyberwarn.cms.wp_plugins import scanWordPressPlugins
@@ -138,6 +139,13 @@ COMMANDS = {
                 "example_url":"https://example.com",
                 "example_page_name":"/index.html",
                 "template":"python3 -m cyberwarn clone-page --url=https://example.com --page-name=index.html"
+                },
+        "web-audit":{
+                "name":"Комплексный аудит веб-приложения",
+                "module":web_audit,
+                "args":["--url=", "--workers="],
+                "mode_test":False,
+                "template":"python3 -m cyberwarn web-audit --url=https://example.com --workers=20"
                 }
         }
 

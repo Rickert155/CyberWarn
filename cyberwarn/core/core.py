@@ -17,6 +17,7 @@ class CoreSetting:
     
     def __init__(self):
         self.settings_path = "data/settings.json"
+        self.web_audit_settings_path = "data/web-audit.json"
 
     def get_settings(self, show_settings:bool=False):
         """
@@ -44,6 +45,25 @@ class CoreSetting:
             for key, value in data.items():
                 print(f"| {key}:\t{value}")
 
+        return data
+
+    def get_web_audit_settings(self):
+        if not os.path.exists(self.web_audit_settings_path):
+            data = {
+                    "wordlist-dirs":"data/wordlist/web/top-10k-dirs.txt",
+	                "wordlist-files":"data/wordlist/web/file.txt",
+	                "wordlist-url-params":"data/wordlist/web/params.txt",
+	                "bad-headers-default":"data/bad_headers_temapltes/headers.txt",
+	                "bad-headers-payloads":(
+                        "data/bad_headers_temapltes/"
+                        "payloads-2.txt"
+                        )
+                    }
+            with open(self.web_audit_settings_path, "w") as file:
+                json.dump(data, file, indent=4)
+
+        with open(self.web_audit_settings_path, "r") as file:
+            data = json.load(file)
         return data
 
     def update_settings(self, user_key:str, user_value:str):
@@ -121,6 +141,7 @@ def greeting() -> str:
 def init():
     settings = CoreSetting()
     settings.get_settings(show_settings=False)
+    settings.get_web_audit_settings()
     settings.check_path_config()
 
 

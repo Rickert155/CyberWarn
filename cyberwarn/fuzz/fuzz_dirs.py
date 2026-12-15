@@ -68,7 +68,7 @@ def check_url(url:str) -> list[bool, dict|str]:
                             f"{'-'*50}\n"
                             )
     except requests.exceptions.ConnectionError as err:
-        pass
+        print(f"| {RED}{err}{RESET}")
     except Exception as err:
         print(f"{RED}| Error parsing url: {url}{RESET}")
 
@@ -98,7 +98,6 @@ def fuzz_dirs(args:dict[str]):
     
     RESULT_FILE = url.split("://")[1]+".fuzz_url.txt"
     if "/" in RESULT_FILE:RESULT_FILE = RESULT_FILE.split("/")[0]
-    if os.path.exists(RESULT_FILE):os.remove(RESULT_FILE)
     
     full_list_url = []
     for count, word in enumerate(wordlist, start=1):

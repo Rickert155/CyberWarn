@@ -6,7 +6,7 @@
     "path_default_social_service": "data/social_services.json",
     "path_sites_dir": "sites",
     "proxy": {
-        "schema": "http",
+        "schema": "https",
         "protocol": "socks5h://127.0.0.1:1080"
     }
 }

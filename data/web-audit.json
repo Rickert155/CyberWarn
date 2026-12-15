@@ -1,0 +1,7 @@
+{
+    "wordlist-dirs": "data/wordlist/web/dir.txt",
+    "wordlist-files": "data/wordlist/web/file.txt",
+    "wordlist-url-params": "data/wordlist/web/params.txt",
+    "bad-headers-default": "data/bad_headers_temapltes/headers.txt",
+    "bad-headers-payloads": "data/bad_headers_temapltes/payloads-2.txt"
+}
