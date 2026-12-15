@@ -71,4 +71,5 @@ def get_links(args:dict[str]) -> None:
     except KeyboardInterrupt:
         sys.exit(f"| {RED}\nExit...{RESET}")
     except requests.exceptions.ConnectionError:
-        sys.exit(f"| {RED}{url}: Connection Error{RESET}")
+        print(f"| {RED}{url}: Connection Error{RESET}")
+        return

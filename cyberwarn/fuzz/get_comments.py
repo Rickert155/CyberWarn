@@ -50,4 +50,4 @@ def get_comments(args:dict[str]):
         else:
             sys.exit(f"| {RED}Status code: {response.status_code} {url}{BOLD}")
     except Exception as err:
-        print(f"| {err}")
+        print(f"| {RED}{err}{RESET}")

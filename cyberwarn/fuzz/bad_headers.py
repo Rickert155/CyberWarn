@@ -73,7 +73,8 @@ def etalon_response(url:str, headers:dict[str]) -> None:
         ANSWER_STANDARD["status-code"] = response.status_code
         ANSWER_STANDARD["content-length"] = len(response.content)
     except Exception as err:
-        sys.exit(f"{RED}{err}{RESET}")
+        print(f"| {RED}{err}{RESET}")
+        return False
 
 def check_response(url:str, payload:dict[str], headers:dict[str]) -> None:
     global COUNT_REQUEST
@@ -151,7 +152,8 @@ def bad_headers(args:dict[str]):
     users_payloads = get_headers(file_name=users_payloads, type_file="payloads")
     LEN_PAYLOAD = len(users_payloads)
 
-    etalon_response(url=url, headers=source_headers)
+    if etalon_response(url=url, headers=source_headers) == False:
+        return False
 
     RESULT_FILE = url.split("://")[1]
     if "/" in RESULT_FILE:RESULT_FILE = RESULT_FILE.split("/")[0]

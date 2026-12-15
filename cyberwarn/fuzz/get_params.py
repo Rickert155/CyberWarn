@@ -105,10 +105,11 @@ def params_finder(args:dict[str]):
                 )
         DEFAULT_STATUS_CODE = response.status_code
     except Exception as err:
-        sys.exit(
-                f"| Ошибка при подключении к {BASE_URL}: \n"
-                f"| {err}"
+        print(
+                f"| {RED}Ошибка при подключении к {BASE_URL}:{RESET} \n"
+                f"| {RED}{err}{RESET}"
                 )
+        return False
 
     with ThreadPoolExecutor(max_workers=workers) as executor:
-        executor.map(check_response, wordlist)
+        list(executor.map(check_response, wordlist))

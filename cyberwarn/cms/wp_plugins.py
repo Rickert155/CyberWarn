@@ -29,9 +29,11 @@ def check_wordpress(url:str) -> bool:
         else:
             return False, status_code
     except requests.exceptions.InvalidURL:
-        sys.exit(CyberHelp().help_wp_plugins(doc=__doc__))
+        print(CyberHelp().help_wp_plugins(doc=__doc__))
+        return False, 500
     except requests.exceptions.ConnectionError:
-        sys.exit(f"{RED}Проверь правильность адреса: {url}{RESET}")
+        print(f"| {RED}Проверь правильность адреса: {url}{RESET}")
+        return False, 500
 
 def full_url_plugin(url:str, plugin:str) -> str:
     """Возвращает полный url до readme.md"""

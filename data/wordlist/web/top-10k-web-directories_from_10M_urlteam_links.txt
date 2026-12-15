@@ -306,7 +306,6 @@ sid
 einsaetze
 idx
 php
-..
 online
 map
 actualidad
@@ -1077,7 +1076,6 @@ uploaded
 property-not-known
 extensions
 bb
-.
 venues
 ms
 finances

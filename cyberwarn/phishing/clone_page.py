@@ -32,7 +32,8 @@ def download_page(url:str, page_name:str) -> None:
         print(f"| {GREEN}Результат: {page_name}{RESET}")
         
     except Exception as err:
-        sys.exit(f"| {RED}{err}{RESET}")
+        print(f"| {RED}{err}{RESET}")
+        return False
 
 def clone_page(args:dict[str]):
     global SITE_DIR

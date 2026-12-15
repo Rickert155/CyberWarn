@@ -42,7 +42,7 @@ def check_subdomain(subdomain:str) -> list[bool, str]:
 
     if COUNT_SUBDOMAINS % 100 == 0 or COUNT_SUBDOMAINS == LEN_LIST_SUBDOMAINS:
         print(
-                f"{GREEN}| Progress: "
+                f"| {GREEN}Progress: "
                 f"[{COUNT_SUBDOMAINS}/{LEN_LIST_SUBDOMAINS}]{RESET}"
                 )
     try:
@@ -60,7 +60,7 @@ def check_subdomain(subdomain:str) -> list[bool, str]:
             text_headers+=f"{key}: {value}\n"
         text_headers = text_headers.strip()
         print(
-                f"{GREEN}| [{COUNT_FIND_SUBDOMAINS}] {subdomain}: "
+                f"| {GREEN}[{COUNT_FIND_SUBDOMAINS}] {subdomain}: "
                 f"{RESET}{YELLOW}{status_code}{RESET}"
                 )
         with update_txt_lock:

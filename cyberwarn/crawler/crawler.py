@@ -120,7 +120,8 @@ def get_sitemap(url:str) -> list[str]:
         print(f"|{divide_line()[:-1]}")
 
     except Exception as err:
-        sys.exit(f"| {RED}{err}{RESET}")
+        print(f"| {RED}{err}{RESET}")
+        return False
 
 def parsing_sitemapxml() -> None:
     """Получаем данные из всех sitemap"""

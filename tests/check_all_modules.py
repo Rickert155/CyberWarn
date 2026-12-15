@@ -20,7 +20,6 @@ def tests():
         
     counte_module = 0
     for command in COMMANDS:
-        counte_module+=1
 
         module = COMMANDS[command]["module"]
         args = COMMANDS[command]["args"]
@@ -34,6 +33,8 @@ def tests():
         if not mode_test:
             continue 
         
+        counte_module+=1
+
         if user_url:url = user_url
         else:url = COMMANDS[command]["example_url"]
         

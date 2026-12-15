@@ -40,7 +40,7 @@ def check_url(url:str) -> list[bool, dict|str]:
     with count_dir_lock:
         COUNT_DIR+=1
     if COUNT_DIR % 100 == 0 or COUNT_DIR == LEN_LIST_DIR:
-        print(f"{GREEN}| Progress: [{COUNT_DIR}/{LEN_LIST_DIR}]")
+        print(f"| {GREEN}Progress: [{COUNT_DIR}/{LEN_LIST_DIR}]{RESET}")
     try:
         headers = Headers().create_headers()
         proxy = get_proxy()
@@ -52,7 +52,7 @@ def check_url(url:str) -> list[bool, dict|str]:
             with count_find_lock:
                 COUNT_FIND+=1
             print(
-                    f"{GREEN}| [{COUNT_FIND}] {url} {status_code}{RESET}"
+                    f"| {GREEN}[{COUNT_FIND}] {url} {status_code}{RESET}"
                     )
             
             text_headers = ""
