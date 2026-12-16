@@ -5,6 +5,3 @@ sites/*
 *.json
 *.txt
 **/*.log
-!data/wordlist/*
-!data/*.json
-data/test_*
