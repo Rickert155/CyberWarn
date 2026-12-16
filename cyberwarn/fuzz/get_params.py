@@ -42,7 +42,7 @@ def check_response(payload):
         if BASE_URL.endswith("/"):BASE_URL = BASE_URL[:-1]
         if payload.startswith("?"):payload = payload[1:]
         if payload.startswith("/"):payload = payload[1:]
-        url = f"{BASE_URL}?{payload}"
+        url = f"{BASE_URL}?{payload}=1"
 
         response = requests.get(url, headers=headers, proxies=proxy, timeout=20)
         

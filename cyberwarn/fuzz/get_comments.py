@@ -48,6 +48,7 @@ def get_comments(args:dict[str]):
                 count_line+=1
                 print(f"| [{count_line}] {line}")
         else:
-            sys.exit(f"| {RED}Status code: {response.status_code} {url}{BOLD}")
+            print(f"| {RED}Status code: {response.status_code} {url}{BOLD}")
+            return False
     except Exception as err:
         print(f"| {RED}{err}{RESET}")
