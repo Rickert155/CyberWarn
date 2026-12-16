@@ -35,9 +35,7 @@ python3 -m cyberwarn
 - Клонирование страницы по URL
 - Crawler - создание карты сайта
 - Params Finder - поиск параметров URL
-- Комплексный анализ веб-приложения
-
-> Есть возможность добавить прокси в *data/settings.json*
+- Комплексный анализ веб-приложения  
 
 ## Тестирование/отладка
 > **Для тестов всех модулей требуются доработки**  
@@ -49,6 +47,33 @@ python3 -m tests.check_all_modules
 Так же можно добавить произвольный URL для тестирования:
 ```sh
 python3 -m tests.check_all_modules https://example.com
+```
+
+## Настройка CyberWarn (settings.json)
+Настройки инструмента хранятся в **data/settings.json**. С его помощью можно изменять пути к используемым файлам и директориям, задавать параметры работы с прокси-сервером, а также настраивать расположение вспомогательных ресурсов.
+```json
+{
+    "path_default_useragent_txt": "data/useragent.txt",
+    "path_default_useragent_json": "data/agent.json",
+    "path_default_wp_plugin": "data/wp_plugins.txt",
+    "path_default__test_wp_plugin": "data/test_wp_plugins.txt",
+    "path_default_social_service": "data/social_services.json",
+    "path_sites_dir": "sites",
+    "proxy": {
+        "schema": "https",
+        "protocol": "socks5h://127.0.0.1:1080"
+    }
+}
+```
+### Работа с прокси
+Инструмент поддерживает работу через SOCKS5-прокси. По умолчанию параметры прокси могут быть уже указаны в settings.json, поскольку прокси активно используется в процессе разработки.
+
+Если прокси не используется, оставьте значения соответствующих параметров пустыми:
+```json
+"proxy":{
+    "schema":"",
+    "protocol":""
+}
 ```
 
 ## Использование модулей
