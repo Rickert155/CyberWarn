@@ -157,11 +157,11 @@ def show_menu(helper:bool=False) -> str:
     for command in COMMANDS:
         count_command+=1
         commands_text+=(
-                f"| [{count_command}] {GREEN}{COMMANDS[command]["name"]}:"
+                f"| [{count_command}] {GREEN}{COMMANDS[command]['name']}:"
                 f" {YELLOW}{command}{RESET}\n"
                 )
         if helper:
-            commands_text+=f"| {BLUE}{COMMANDS[command]["template"]}{RESET}\n"
+            commands_text+=f"| {BLUE}{COMMANDS[command]['template']}{RESET}\n"
     commands_text = commands_text.strip()
     return commands_text 
 
@@ -193,19 +193,19 @@ def main():
                 except ValueError:
                     sys.exit(
                             f"| {RED}Необходимо корректно передать аргументы:{RESET} "
-                            f"{COMMANDS[params[0]]["args"]}\n"
-                            f"| {BLUE}{COMMANDS[params[0]]["template"]}{RESET}"
+                            f"{COMMANDS[params[0]]['args']}\n"
+                            f"| {BLUE}{COMMANDS[params[0]]['template']}{RESET}"
                             )
                 if key+"=" not in COMMANDS[params[0]]["args"]:
                     sys.exit(
                             f"| {RED}Необходимо передать аргументы: {RESET}"
-                            f"{COMMANDS[params[0]]["args"]}\n"
-                            f"| {COMMANDS[params[0]]["template"]}"
+                            f"{COMMANDS[params[0]]['args']}\n"
+                            f"| {COMMANDS[params[0]]['template']}"
                             )
             COMMANDS[params[0]]["module"](args=data)
         else:
             sys.exit(
                     f"| {RED}Необходимо передать аргументы: {RESET}"
-                    f"{COMMANDS[params[0]]["args"]}\n"
-                    f"| {COMMANDS[params[0]]["template"]}"
+                    f"{COMMANDS[params[0]]['args']}\n"
+                    f"| {COMMANDS[params[0]]['template']}"
                     )
