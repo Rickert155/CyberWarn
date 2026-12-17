@@ -1,3 +1,3 @@
-from __init__ import __project__
+from cyberwarn import __project__
 
 LOG_FILE = f"{__project__.lower()}.log"

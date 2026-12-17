@@ -257,9 +257,9 @@ podman run --rm -it -v $PWD/data:/root/cyberwarn/data cyberwarn
 ## Готовый образ Podman/Docker
 Наиболее протестированные версии доступны в формате образов. Доступны на github и docker.io
 ```sh
-podman pull ghcr.io/rickert155/cyberwarn:0.3.61
+podman pull ghcr.io/rickert155/cyberwarn:0.3.62
 ```
 Так же вы можете брать образ из Docker Hub
 ```sh
-podman pull docker.io/cyberwarn/cyberwarn:0.3.61
+podman pull docker.io/cyberwarn/cyberwarn:0.3.62
 ```

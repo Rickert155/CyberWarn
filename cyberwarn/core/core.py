@@ -5,7 +5,7 @@ import shutil
 import time
 from cyberwarn.core.colors import RED, RESET, BOLD, GREEN
 from cyberwarn.core.config import LOG_FILE
-from __init__ import (
+from cyberwarn import (
         __author__, 
         __version__, 
         __project__, 
