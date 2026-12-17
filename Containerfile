@@ -5,7 +5,6 @@ RUN /usr/bin/fish -c "set -U fish_greeting"
 
 WORKDIR /root/cyberwarn
 
-COPY __init__.py .
 COPY packages.txt .
 COPY data data/
 COPY cyberwarn cyberwarn/
