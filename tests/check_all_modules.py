@@ -1,5 +1,5 @@
 import sys
-from cyberwarn.cli import COMMANDS
+from cyberwarn.__main__ import COMMANDS
 from cyberwarn.core.core import divide_line
 from cyberwarn.cms.wp_plugins import scanWordPressPlugins
 from cyberwarn.cms.wp_version import scanWordPressVersion
